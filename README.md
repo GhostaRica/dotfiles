@@ -6,12 +6,12 @@ and templates adapt them to each machine.
 ## Install on a new machine
 
 ```bash
-# Arch
-sudo pacman -S chezmoi && chezmoi init --apply GhostaRica
-
-# Anywhere else
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply GhostaRica
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/GhostaRica/dotfiles/main/install.sh)"
 ```
+
+[`install.sh`](install.sh) installs chezmoi if needed, converts the old `~/.dotfiles` symlinks
+(if any) into regular files, then runs `chezmoi init --apply GhostaRica`. Re-running it on a
+machine that's already set up just updates it.
 
 `init` asks three questions once, and stores the answers in `~/.config/chezmoi/chezmoi.toml`
 (never committed):
@@ -68,10 +68,12 @@ chezmoi cd                  # shell in the repo, to commit/push
 ## Layout
 
 ```
+install.sh                one-line installer (not copied to ~)
 .chezmoiroot              -> source lives in home/
 home/
   .chezmoi.toml.tmpl      prompts on init
   .chezmoiignore          per-machine file selection
+  .chezmoiremove          old files to delete from ~
   .chezmoiexternal.toml   oh-my-zsh + plugins
   .chezmoiscripts/        package install script
   dot_zshenv              -> ~/.zshenv

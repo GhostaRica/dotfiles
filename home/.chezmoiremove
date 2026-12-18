@@ -1,0 +1,5 @@
+# Files from older versions of these dotfiles; removed from ~ on apply.
+.zsh/config/01-compinit.zsh
+.zsh/config/04-path.zsh
+.zsh/config/10-func-system.zsh
+.zsh/config/11-func-scripts.zsh
