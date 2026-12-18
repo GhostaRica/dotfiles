@@ -1,0 +1,31 @@
+#!/bin/bash
+# Installs base packages and makes zsh the login shell.
+# chezmoi runs this before applying files, and again whenever this rendered script changes
+# (e.g. when the package list below is edited).
+set -euo pipefail
+
+{{ $packages := list "zsh" "git" "curl" -}}
+{{ if ne .machine "server" -}}
+{{   $packages = concat $packages (list "fastfetch") -}}
+{{ end -}}
+packages=({{ $packages | join " " }})
+
+if command -v pacman >/dev/null 2>&1; then
+  missing=$(pacman -T "${packages[@]}" || true)
+  [[ -n $missing ]] && sudo pacman -S --needed $missing
+elif command -v apt-get >/dev/null 2>&1; then
+  missing=()
+  for p in "${packages[@]}"; do dpkg -s "$p" >/dev/null 2>&1 || missing+=("$p"); done
+  if (( ${#missing[@]} )); then sudo apt-get update && sudo apt-get install -y "${missing[@]}"; fi
+elif command -v brew >/dev/null 2>&1; then
+  brew install "${packages[@]}"
+else
+  echo "No supported package manager; please install: ${packages[*]}" >&2
+fi
+
+zsh_path=$(command -v zsh || true)
+login_shell=$(getent passwd "$USER" 2>/dev/null | cut -d: -f7 || true)
+if [[ -n $zsh_path && -n $login_shell && $(basename "$login_shell") != zsh ]]; then
+  echo "Changing login shell to $zsh_path"
+  chsh -s "$zsh_path"
+fi

@@ -1,0 +1,10 @@
+# Paths here are targets (relative to ~), not source names.
+# Files listed are NOT installed on matching machines.
+
+{{ if ne .machine "work" }}
+.zsh/config/20-work.zsh
+{{ end }}
+
+{{ if not (lookPath "pacman") }}
+.local/bin/cleanup
+{{ end }}

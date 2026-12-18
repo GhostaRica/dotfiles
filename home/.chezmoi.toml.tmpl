@@ -1,0 +1,9 @@
+{{- /* Asked once on `chezmoi init`; answers are stored in ~/.config/chezmoi/chezmoi.toml (not in this repo). */ -}}
+{{- $machine := promptChoiceOnce . "machine" "Machine type" (list "personal" "work" "server") -}}
+{{- $name := promptStringOnce . "name" "Git user name" -}}
+{{- $email := promptStringOnce . "email" "Git email for this machine" -}}
+
+[data]
+    machine = {{ $machine | quote }}
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}
