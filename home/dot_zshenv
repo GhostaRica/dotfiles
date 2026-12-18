@@ -5,3 +5,7 @@ export ZDOTDIR="$HOME/.zsh"
 typeset -U path
 path=("$HOME/.local/bin" $path)
 export PATH
+
+# Editor for git, chezmoi edit, etc.
+export EDITOR=nano
+export VISUAL=nano
