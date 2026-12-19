@@ -27,7 +27,7 @@ To change an answer later, edit `~/.config/chezmoi/chezmoi.toml`, or run
 
 `apply` then:
 
-1. Installs base packages (`zsh git curl`, plus `fastfetch` except on servers) and sets zsh as
+1. Installs base packages (`zsh git curl fzf`, plus `fastfetch` except on servers) and sets zsh as
    the login shell (`.chezmoiscripts/run_onchange_before_10-install-packages.sh.tmpl`)
 2. Clones oh-my-zsh and its plugins, refreshing them weekly (`.chezmoiexternal.toml`)
 3. Writes the config files

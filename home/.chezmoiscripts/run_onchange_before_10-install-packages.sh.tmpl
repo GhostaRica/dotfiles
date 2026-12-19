@@ -4,7 +4,7 @@
 # (e.g. when the package list below is edited).
 set -euo pipefail
 
-{{ $packages := list "zsh" "git" "curl" -}}
+{{ $packages := list "zsh" "git" "curl" "fzf" -}}
 {{ if ne .machine "server" -}}
 {{   $packages = concat $packages (list "fastfetch") -}}
 {{ end -}}
